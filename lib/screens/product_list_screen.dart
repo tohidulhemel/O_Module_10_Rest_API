@@ -284,22 +284,45 @@ Future<void> _deleteProduct(Product product) async {
   }
 
   Widget _buildProductImage(Product product) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+  return ClipRRect(
+    borderRadius: const BorderRadius.only(
+      topLeft: Radius.circular(16),
+      bottomLeft: Radius.circular(16),
+    ),
+    child: Container(
+      width: 120,
+      height: 120,
+      color: const Color(0xFFF4F5F7), // soft placeholder bg
       child: Image.network(
         product.img,
-        width: 90,
-        height: 90,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) {
+          return const Center(
+            child: Icon(
+              Icons.image_not_supported_outlined,
+              size: 32,
+              color: Colors.grey,
+            ),
+          );
+        },
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
           return Container(
-            width: 90,
-            height: 90,
-            color: Colors.grey.shade200,
-            child: const Icon(Icons.image_not_supported_outlined, size: 35),
+            color: const Color(0xFFF4F5F7),
+            child: const Center(
+              child: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.orangeAccent,
+                ),
+              ),
+            ),
           );
         },
       ),
-    );
-  }
+    ),
+  );
+}
 }

@@ -29,6 +29,8 @@ class Product {
     );
   }
 
+  String? get name => null;
+
   Map<String, dynamic> toJson() {
     return {
       'ProductName': productName,
