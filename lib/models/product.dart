@@ -19,25 +19,13 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['_id']?.toString() ?? '',
-      productName: json['ProductName']?.toString() ?? '',
-      productCode: int.tryParse(
-            json['ProductCode']?.toString() ?? '',
-          ) ??
-          0,
-      img: json['Img']?.toString() ?? '',
-      qty: int.tryParse(
-            json['Qty']?.toString() ?? '',
-          ) ??
-          0,
-      unitPrice: double.tryParse(
-            json['UnitPrice']?.toString() ?? '',
-          ) ??
-          0,
-      totalPrice: double.tryParse(
-            json['TotalPrice']?.toString() ?? '',
-          ) ??
-          0,
+      id: json['_id'].toString(),
+      productName: json['ProductName'].toString(),
+      productCode: int.parse(json['ProductCode'].toString()),
+      img: json['Img'].toString(),
+      qty: int.parse(json['Qty'].toString()),
+      unitPrice: double.parse(json['UnitPrice'].toString()),
+      totalPrice: double.parse(json['TotalPrice'].toString()),
     );
   }
 
