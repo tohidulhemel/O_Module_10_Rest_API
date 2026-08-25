@@ -121,9 +121,11 @@ class _EditProductScreenState
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        const SnackBar(backgroundColor: Colors.blue,
           content: Text(
             'Product updated successfully!',
+            
+            style: TextStyle(fontWeight: FontWeight.w700) , 
           ),
         ),
       );

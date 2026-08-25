@@ -66,9 +66,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        const SnackBar(backgroundColor: Colors.green,
           content: Text(
-            'Product created successfully!',
+            'Product created successfully!', style: TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
       );

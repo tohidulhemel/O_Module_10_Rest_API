@@ -12,7 +12,7 @@ class OstadCrudApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: true,
+      debugShowCheckedModeBanner: false,
       title: 'Ostad CRUD',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(

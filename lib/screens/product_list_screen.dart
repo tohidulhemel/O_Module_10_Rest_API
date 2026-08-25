@@ -71,7 +71,7 @@ Future<void> _deleteProduct(Product product) async {
             onPressed: () {
               Navigator.pop(context, true);
             },
-            child: const Text('DELETE', ),
+            child: const Text('DELETE', style: TextStyle(color: Colors.red), ),
           ),
         ],
       );
